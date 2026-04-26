@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twin GmbH – Naturprodukte & Internationaler Handel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g9:#0d2318;
+  --g8:#163320;
+  --g7:#1f4a2e;
+  --g6:#2c6640;
+  --g5:#3a8054;
+  --g4:#5a9e72;
+  --g3:#8fc4a0;
+  --g1:#dff0e5;
+  --g0:#f2faf5;
+  --gold:#c49a2a;
+  --gold-l:#f0d484;
+  --cream:#f8f5ef;
+  --sand:#ede5d4;
+  --white:#ffffff;
+  --t1:#1a1a16;
+  --t2:#3e3e38;
+  --t3:#7a7a72;
+  --r-sm:8px;--r-md:16px;--r-lg:24px;--r-xl:36px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--t1);overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(248,245,239,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(44,102,64,0.12)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-box{width:38px;height:38px;background:var(--g7);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center}
+.nav-logo-box svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8}
+.nav-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;color:var(--g8)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--t2);font-size:0.82rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--g6)}
+.nav-contact{background:var(--g7);color:#fff;padding:0.5rem 1.3rem;border-radius:2rem;text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.03em;transition:background 0.2s}
+.nav-contact:hover{background:var(--g8)}
+@media(max-width:768px){.nav-links{display:none}.nav-contact{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:70px;position:relative;overflow:hidden;background:var(--g8)}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg-circle1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(58,128,84,0.25) 0%,transparent 70%);top:-200px;right:-100px}
+.hero-bg-circle2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,42,0.12) 0%,transparent 70%);bottom:-100px;left:5%}
+.hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:32px 32px}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:90%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:center;padding:4rem 0}
+.hero-left{}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:var(--gold-l);font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:0.45rem 1rem;border-radius:2rem;margin-bottom:1.8rem}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:400;color:#fff;line-height:1.18;margin-bottom:1.4rem}
+.hero-h1 em{font-style:italic;color:var(--gold-l)}
+.hero-desc{color:rgba(255,255,255,0.68);font-size:1.02rem;line-height:1.82;margin-bottom:2.2rem;font-weight:300;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-btn-main{display:inline-flex;align-items:center;gap:0.5rem;background:#fff;color:var(--g8);font-size:0.85rem;font-weight:500;padding:0.88rem 2rem;border-radius:3rem;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s}
+.hero-btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,0.25)}
+.hero-btn-sec{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:rgba(255,255,255,0.8);font-size:0.85rem;font-weight:400;padding:0.88rem 2rem;border-radius:3rem;text-decoration:none;border:1px solid rgba(255,255,255,0.25);transition:all 0.2s}
+.hero-btn-sec:hover{border-color:rgba(255,255,255,0.6);color:#fff}
+.hero-right{display:flex;flex-direction:column;gap:1rem}
+.hero-stat-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--r-md);padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1.2rem;backdrop-filter:blur(8px)}
+.hero-stat-icon{width:46px;height:46px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-green{background:rgba(58,128,84,0.3)}
+.icon-gold{background:rgba(196,154,42,0.25)}
+.icon-blue{background:rgba(60,100,180,0.25)}
+.hero-stat-icon svg{width:22px;height:22px}
+.hero-stat-label{font-size:0.72rem;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.2rem}
+.hero-stat-val{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;font-weight:400}
+.hero-stat-sub{font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:0.15rem}
+@media(max-width:900px){.hero-content{grid-template-columns:1fr}.hero-right{display:none}}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--g9);padding:1.2rem 5%;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.55);font-size:0.78rem;font-weight:400;letter-spacing:0.04em}
+.trust-item svg{width:16px;height:16px;opacity:0.6}
+
+/* SECTIONS BASE */
+.section{padding:5.5rem 5%;max-width:1200px;margin:0 auto}
+.section-full{padding:5.5rem 5%}
+.section-header{margin-bottom:3rem}
+.tag{display:inline-block;font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem}
+.title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:400;color:var(--g8);line-height:1.22;margin-bottom:0.9rem}
+.title em{font-style:italic;color:var(--g5)}
+.sub{color:var(--t2);font-size:0.98rem;line-height:1.82;font-weight:300;max-width:560px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+/* ABOUT */
+.about-wrap{background:#fff}
+.about-inner{max-width:1200px;margin:0 auto;padding:5.5rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text p{color:var(--t2);font-size:0.98rem;line-height:1.85;font-weight:300;margin-bottom:1.1rem}
+.about-text p:last-child{margin-bottom:0}
+.about-highlight{background:var(--g0);border-left:3px solid var(--g5);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:1.2rem 1.4rem;margin:1.5rem 0}
+.about-highlight p{color:var(--g7);font-size:0.92rem;font-style:italic;margin:0}
+.about-visual{}
+.firm-info-card{background:var(--g8);border-radius:var(--r-lg);padding:2.2rem;position:relative;overflow:hidden}
+.firm-info-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(58,128,84,0.2)}
+.firm-info-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:rgba(255,255,255,0.5);font-weight:400;margin-bottom:1.5rem;font-style:italic}
+.firm-info-list{list-style:none;display:flex;flex-direction:column;gap:0.9rem}
+.firm-info-list li{display:flex;gap:0.8rem;align-items:flex-start}
+.fi-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:0.38rem;flex-shrink:0}
+.fi-label{font-size:0.72rem;color:rgba(255,255,255,0.45);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.15rem}
+.fi-val{font-size:0.9rem;color:rgba(255,255,255,0.88);font-weight:300}
+.about-countries{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.5rem}
+.c-pill{display:inline-flex;align-items:center;gap:0.45rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:2rem;padding:0.3rem 0.8rem;font-size:0.78rem;color:rgba(255,255,255,0.75)}
+.c-pill span{font-size:0.95rem}
+@media(max-width:860px){.about-inner{grid-template-columns:1fr}}
+
+/* PRODUCTS */
+.products-bg{background:var(--cream)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.prod-card{background:#fff;border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(44,102,64,0.08);transition:transform 0.28s,box-shadow 0.28s}
+.prod-card:hover{transform:translateY(-7px);box-shadow:0 20px 56px rgba(15,35,24,0.13)}
+.prod-card.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}
+.prod-visual{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.prod-card.featured .prod-visual{height:100%}
+.pv-kokopit{background:linear-gradient(145deg,#1a3d28 0%,#2c6640 60%,#3a8054 100%)}
+.pv-tropical{background:linear-gradient(145deg,#3d2a10 0%,#7a5020 60%,#b87830 100%)}
+.pv-other{background:linear-gradient(145deg,#1a2a3d 0%,#204060 60%,#2a6080 100%)}
+.pv-icon{font-size:3.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.25))}
+.prod-badge{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);color:rgba(255,255,255,0.9);font-size:0.62rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;padding:0.28rem 0.7rem;border-radius:2rem;border:1px solid rgba(255,255,255,0.2)}
+.prod-badge.main{background:rgba(196,154,42,0.3);border-color:rgba(240,212,132,0.4);color:var(--gold-l)}
+.prod-body{padding:1.6rem 1.8rem}
+.prod-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:400;color:var(--g8);margin-bottom:0.3rem}
+.prod-origin{font-size:0.7rem;color:var(--gold);font-weight:500;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:0.8rem}
+.prod-desc{font-size:0.88rem;color:var(--t2);line-height:1.75;font-weight:300;margin-bottom:1.1rem}
+.prod-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.ptag{background:var(--g0);color:var(--g7);font-size:0.68rem;font-weight:500;padding:0.24rem 0.65rem;border-radius:2rem;letter-spacing:0.03em}
+@media(max-width:700px){.prod-card.featured{grid-column:span 1;display:block}.prod-card.featured .prod-visual{height:200px}}
+
+/* KOKOPIT HIGHLIGHT */
+.kokopit-section{background:var(--g8);padding:5.5rem 5%}
+.kokopit-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.kokopit-left{}
+.kokopit-left .tag{color:var(--gold-l)}
+.kokopit-left .title{color:#fff}
+.kokopit-left .sub{color:rgba(255,255,255,0.65)}
+.kokopit-steps{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.kstep{display:flex;gap:1.1rem;align-items:flex-start;padding:1.1rem 1.3rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-md);transition:background 0.2s}
+.kstep:hover{background:rgba(255,255,255,0.08)}
+.kstep-num{width:36px;height:36px;border-radius:50%;background:rgba(196,154,42,0.2);border:1px solid rgba(240,212,132,0.3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--gold-l);flex-shrink:0}
+.kstep-title{font-size:0.88rem;font-weight:500;color:rgba(255,255,255,0.9);margin-bottom:0.2rem}
+.kstep-sub{font-size:0.8rem;color:rgba(255,255,255,0.48);font-weight:300}
+.kokopit-right{}
+.kokopit-visual{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-xl);padding:2rem;display:flex;flex-direction:column;gap:1rem}
+.kv-icon-area{height:180px;border-radius:var(--r-lg);background:linear-gradient(145deg,#0d2318 0%,#1f4a2e 60%,#2c6640 100%);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.kv-icon-area::after{content:'KOKOPIT';position:absolute;bottom:0.8rem;left:50%;transform:translateX(-50%);font-size:0.62rem;font-weight:500;letter-spacing:0.16em;color:rgba(255,255,255,0.4);text-transform:uppercase}
+.kv-specs{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem}
+.kv-spec{background:rgba(255,255,255,0.06);border-radius:var(--r-sm);padding:0.9rem 1rem}
+.kv-spec-label{font-size:0.65rem;color:rgba(255,255,255,0.4);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.25rem}
+.kv-spec-val{font-size:0.92rem;color:rgba(255,255,255,0.88);font-weight:400}
+@media(max-width:860px){.kokopit-inner{grid-template-columns:1fr}}
+
+/* GLOBAL */
+.global-section{background:#fff}
+.global-inner{max-width:1200px;margin:0 auto;padding:5.5rem 5%}
+.regions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.region-card{border-radius:var(--r-md);padding:1.6rem;border:1px solid rgba(44,102,64,0.1);transition:border-color 0.2s,box-shadow 0.2s;background:var(--cream)}
+.region-card:hover{border-color:rgba(44,102,64,0.3);box-shadow:0 6px 24px rgba(15,35,24,0.07)}
+.region-flag{font-size:2rem;margin-bottom:0.8rem;display:block}
+.region-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;color:var(--g8);margin-bottom:0.3rem}
+.region-role{font-size:0.72rem;color:var(--gold);font-weight:500;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:0.6rem}
+.region-desc{font-size:0.82rem;color:var(--t3);line-height:1.7;font-weight:300}
+@media(max-width:700px){.regions-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.regions-grid{grid-template-columns:1fr}}
+
+/* WHY US */
+.why-section{background:var(--cream)}
+.why-inner{max-width:1200px;margin:0 auto;padding:5.5rem 5%}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
+.why-card{background:#fff;border-radius:var(--r-md);padding:1.8rem 1.5rem;border:1px solid rgba(44,102,64,0.08);text-align:center}
+.why-icon{width:52px;height:52px;border-radius:var(--r-md);background:var(--g0);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem}
+.why-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;color:var(--g8);margin-bottom:0.5rem}
+.why-sub{font-size:0.82rem;color:var(--t3);line-height:1.7;font-weight:300}
+@media(max-width:800px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.why-grid{grid-template-columns:1fr}}
+
+/* CONTACT */
+.contact-section{background:var(--g8);padding:5.5rem 5%}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-left .tag{color:var(--gold-l)}
+.contact-left .title{color:#fff}
+.contact-left .sub{color:rgba(255,255,255,0.6)}
+.contact-details{margin-top:2rem;display:flex;flex-direction:column;gap:0.9rem}
+.cd-item{display:flex;align-items:center;gap:0.8rem}
+.cd-icon{width:38px;height:38px;background:rgba(255,255,255,0.07);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cd-icon svg{width:17px;height:17px;stroke:rgba(255,255,255,0.6);fill:none;stroke-width:1.6}
+.cd-label{font-size:0.7rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.1rem}
+.cd-val{font-size:0.9rem;color:rgba(255,255,255,0.82);font-weight:300}
+.contact-right{}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem}
+.form-group label{font-size:0.72rem;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+.form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:var(--r-sm);padding:0.8rem 1rem;color:rgba(255,255,255,0.9);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:300;transition:border-color 0.2s;outline:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.25)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(196,154,42,0.5)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-group select option{background:#1f4a2e;color:#fff}
+.form-submit{background:var(--gold);color:var(--g9);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;padding:0.95rem 2rem;border-radius:3rem;border:none;cursor:pointer;transition:background 0.2s,transform 0.2s;align-self:flex-start;letter-spacing:0.03em}
+.form-submit:hover{background:var(--gold-l);transform:translateY(-2px)}
+@media(max-width:860px){.contact-inner{grid-template-columns:1fr}}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--g9);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.15rem;color:rgba(255,255,255,0.7);font-weight:400}
+.footer-info{font-size:0.78rem;color:rgba(255,255,255,0.3);font-weight:300}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:0.78rem;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.7)}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-box">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </div>
+    <span class="nav-name">Twin GmbH</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ueber-uns">Über Uns</a></li>
+    <li><a href="#produkte">Produkte</a></li>
+    <li><a href="#kokopit">Kokopit</a></li>
+    <li><a href="#global">Global</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-contact">Kontakt aufnehmen</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-circle1"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="hero-pattern"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge"><span></span> Internationaler Naturprodukte-Handel</div>
+      <h1 class="hero-h1">Natürliche Qualität.<br><em>Globale Verbindung.</em></h1>
+      <p class="hero-desc">Twin GmbH importiert und exportiert hochwertige Naturprodukte aus aller Welt – mit Hauptfokus auf Kokopit und nachhaltige Substrate für Landwirtschaft und Industrie.</p>
+      <div class="hero-btns">
+        <a href="#produkte" class="hero-btn-main">Unsere Produkte ↓</a>
+        <a href="#kontakt" class="hero-btn-sec">Kontakt aufnehmen</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="hero-stat-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8fc4a0" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        </div>
+        <div>
+          <div class="hero-stat-label">Tätigkeitsbereich</div>
+          <div class="hero-stat-val">International</div>
+          <div class="hero-stat-sub">Thailand · Südamerika · Weltweit</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-icon icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e8c96a" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="hero-stat-label">Hauptprodukt</div>
+          <div class="hero-stat-val">Kokopit</div>
+          <div class="hero-stat-sub">100% natürlich · zertifiziert</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="hero-stat-icon icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#88aaee" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div>
+          <div class="hero-stat-label">Handelsart</div>
+          <div class="hero-stat-val">Import &amp; Export</div>
+          <div class="hero-stat-sub">Naturprodukte aller Art</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Eingetragene GmbH · Deutschland
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg>
+    Internationale Handelspartner
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/></svg>
+    Nachhaltige Naturprodukte
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 3H8l-2 4h12l-2-4z"/></svg>
+    Import &amp; Export Spezialist
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="ueber-uns" class="about-wrap">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <span class="tag">Über uns</span>
+      <h2 class="title">Twin GmbH – Ihr Partner für <em>globale Naturprodukte</em></h2>
+      <p>Twin GmbH ist ein in Deutschland eingetragenes Handelsunternehmen, das sich auf den Import und Export hochwertiger Naturprodukte spezialisiert hat. Wir verbinden Produzenten aus Asien, Südamerika und weiteren Regionen mit Märkten weltweit.</p>
+      <p>Unser Kerngeschäft umfasst Kokopit (Kokosnussschalen-Substrat), das in der Landwirtschaft als Bodenverbesserer und Düngerbestandteil eingesetzt wird. Darüber hinaus handeln wir mit einer breiten Palette weiterer Naturprodukte.</p>
+      <div class="about-highlight">
+        <p>Wir legen großen Wert auf nachhaltige Lieferketten, faire Handelsbeziehungen und höchste Produktqualität – für unsere Partner und die Umwelt.</p>
+      </div>
+      <p>Unser Netzwerk erstreckt sich von Thailand über Südamerika bis in weitere internationale Märkte. Als zuverlässiger Handelspartner stehen wir für Transparenz, Qualität und langfristige Geschäftsbeziehungen.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="firm-info-card">
+        <div class="firm-info-title">Firmendaten</div>
+        <ul class="firm-info-list">
+          <li>
+            <div class="fi-dot"></div>
+            <div>
+              <div class="fi-label">Unternehmen</div>
+              <div class="fi-val">Twin GmbH</div>
+            </div>
+          </li>
+          <li>
+            <div class="fi-dot"></div>
+            <div>
+              <div class="fi-label">Branche</div>
+              <div class="fi-val">Internationaler Handel mit Naturprodukten</div>
+            </div>
+          </li>
+          <li>
+            <div class="fi-dot"></div>
+            <div>
+              <div class="fi-label">Tätigkeitsbereich</div>
+              <div class="fi-val">Import &amp; Export</div>
+            </div>
+          </li>
+          <li>
+            <div class="fi-dot"></div>
+            <div>
+              <div class="fi-label">Handelspartner</div>
+              <div class="fi-val">Thailand · Südamerika · International</div>
+            </div>
+          </li>
+          <li>
+            <div class="fi-dot"></div>
+            <div>
+              <div class="fi-label">Rechtsform</div>
+              <div class="fi-val">GmbH · Deutschland</div>
+            </div>
+          </li>
+        </ul>
+        <div class="about-countries">
+          <span class="c-pill"><span>🇩🇪</span> Deutschland</span>
+          <span class="c-pill"><span>🇹🇭</span> Thailand</span>
+          <span class="c-pill"><span>🌎</span> Südamerika</span>
+          <span class="c-pill"><span>🌍</span> Weltweit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="produkte" class="section-full products-bg">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header center reveal">
+      <span class="tag">Unser Sortiment</span>
+      <h2 class="title">Naturprodukte aus aller <em>Welt</em></h2>
+      <p class="sub">Wir importieren und exportieren eine breite Palette hochwertiger Naturprodukte – für Landwirtschaft, Industrie und Weiterverarbeitung.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card featured reveal">
+        <div class="prod-visual pv-kokopit">
+          <div style="font-size:4rem">🥥</div>
+          <span class="prod-badge main">Hauptprodukt</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Kokopit</div>
+          <div class="prod-origin">Thailand · Südostasien</div>
+          <p class="prod-desc">Kokopit (Cocopeat) ist ein 100% natürliches Substrat aus Kokosnussschalen. Es wird als Bodenverbesserer in der Landwirtschaft, als Torfersatz und als Bestandteil von Düngemitteln eingesetzt. Das Material ist nachhaltig, wasserhaltefähig und fördert gesundes Pflanzenwachstum.</p>
+          <div class="prod-tags">
+            <span class="ptag">Bodensubstrat</span>
+            <span class="ptag">Düngerbestandteil</span>
+            <span class="ptag">Torfersatz</span>
+            <span class="ptag">100% natürlich</span>
+            <span class="ptag">Hydroponik</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-visual pv-tropical">
+          <div class="pv-icon">🌿</div>
+          <span class="prod-badge">Naturprodukt</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Tropische Naturprodukte</div>
+          <div class="prod-origin">Südamerika · Asien</div>
+          <p class="prod-desc">Wir handeln mit einer Vielzahl tropischer Naturprodukte aus unseren Partnerregionen in Südamerika und Südostasien – für verschiedenste industrielle und landwirtschaftliche Anwendungen.</p>
+          <div class="prod-tags">
+            <span class="ptag">Import</span>
+            <span class="ptag">Export</span>
+            <span class="ptag">Großhandel</span>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card reveal">
+        <div class="prod-visual pv-other">
+          <div class="pv-icon">🌱</div>
+          <span class="prod-badge">Agrarprodukte</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Agrar- &amp; Bodenprodukte</div>
+          <div class="prod-origin">International</div>
+          <p class="prod-desc">Substrate, Bodenverbesserer und agrarische Naturprodukte für Landwirtschaft, Gartenbau und industrielle Nutzung – bezogen aus sorgfältig ausgewählten internationalen Quellen.</p>
+          <div class="prod-tags">
+            <span class="ptag">Landwirtschaft</span>
+            <span class="ptag">Gartenbau</span>
+            <span class="ptag">Industrie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOKOPIT HIGHLIGHT -->
+<section id="kokopit" class="kokopit-section">
+  <div class="kokopit-inner">
+    <div class="kokopit-left reveal">
+      <span class="tag">Unser Kernprodukt</span>
+      <h2 class="title" style="color:#fff">Kokopit – <em style="color:var(--gold-l)">Die Kraft der Kokosnuss</em></h2>
+      <p class="sub">Kokopit entsteht aus den Schalen der Kokosnuss und ist eines der nachhaltigsten Substrate der Welt. Wir beziehen es direkt aus Thailand und weiteren Anbauregionen.</p>
+      <div class="kokopit-steps">
+        <div class="kstep">
+          <div class="kstep-num">1</div>
+          <div>
+            <div class="kstep-title">Ernte &amp; Aufbereitung</div>
+            <div class="kstep-sub">Kokosnussschalen werden in Partnerwerken in Thailand verarbeitet</div>
+          </div>
+        </div>
+        <div class="kstep">
+          <div class="kstep-num">2</div>
+          <div>
+            <div class="kstep-title">Qualitätskontrolle</div>
+            <div class="kstep-sub">Jede Lieferung wird auf pH-Wert, EC-Wert und Qualität geprüft</div>
+          </div>
+        </div>
+        <div class="kstep">
+          <div class="kstep-num">3</div>
+          <div>
+            <div class="kstep-title">Internationaler Export</div>
+            <div class="kstep-sub">Zuverlässige Lieferung zu Kunden in Europa und weltweit</div>
+          </div>
+        </div>
+        <div class="kstep">
+          <div class="kstep-num">4</div>
+          <div>
+            <div class="kstep-title">Anwendung</div>
+            <div class="kstep-sub">Als Bodensubstrat, Torfersatz oder Düngerbestandteil einsetzbar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kokopit-right reveal">
+      <div class="kokopit-visual">
+        <div class="kv-icon-area">🥥</div>
+        <div class="kv-specs">
+          <div class="kv-spec">
+            <div class="kv-spec-label">Material</div>
+            <div class="kv-spec-val">Kokosnussschalen</div>
+          </div>
+          <div class="kv-spec">
+            <div class="kv-spec-label">Herkunft</div>
+            <div class="kv-spec-val">Thailand</div>
+          </div>
+          <div class="kv-spec">
+            <div class="kv-spec-label">Verwendung</div>
+            <div class="kv-spec-val">Erde · Dünger</div>
+          </div>
+          <div class="kv-spec">
+            <div class="kv-spec-label">Eigenschaft</div>
+            <div class="kv-spec-val">100% Natur</div>
+          </div>
+          <div class="kv-spec">
+            <div class="kv-spec-label">Nachhaltigkeit</div>
+            <div class="kv-spec-val">Recyclingprodukt</div>
+          </div>
+          <div class="kv-spec">
+            <div class="kv-spec-label">Handel</div>
+            <div class="kv-spec-val">Import &amp; Export</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL NETWORK -->
+<section id="global" class="global-section">
+  <div class="global-inner">
+    <div class="section-header center reveal">
+      <span class="tag">Globales Netzwerk</span>
+      <h2 class="title">Unsere internationalen <em>Handelspartner</em></h2>
+      <p class="sub center">Von Asien bis Südamerika – Twin GmbH pflegt enge Handelsbeziehungen mit Produzenten und Partnern weltweit.</p>
+    </div>
+    <div class="regions-grid">
+      <div class="region-card reveal">
+        <span class="region-flag">🇹🇭</span>
+        <div class="region-name">Thailand</div>
+        <div class="region-role">Hauptlieferant · Kokopit</div>
+        <p class="region-desc">Thailand ist unser zentraler Beschaffungsmarkt für Kokopit. Direkte Beziehungen zu Produzenten sichern gleichbleibende Qualität und zuverlässige Lieferketten.</p>
+      </div>
+      <div class="region-card reveal">
+        <span class="region-flag">🌎</span>
+        <div class="region-name">Südamerika</div>
+        <div class="region-role">Partnerregion · Naturprodukte</div>
+        <p class="region-desc">Aus Südamerika beziehen wir eine Vielzahl tropischer Naturprodukte. Die Region ist ein wichtiger Bestandteil unseres internationalen Handelsportfolios.</p>
+      </div>
+      <div class="region-card reveal">
+        <span class="region-flag">🌍</span>
+        <div class="region-name">Weitere Regionen</div>
+        <div class="region-role">International · Weltweit</div>
+        <p class="region-desc">Unser Netzwerk erstreckt sich auf weitere Länder in Asien, Afrika und anderen Regionen – für eine breite und zuverlässige Beschaffung von Naturprodukten.</p>
+      </div>
+      <div class="region-card reveal">
+        <span class="region-flag">🇩🇪</span>
+        <div class="region-name">Deutschland</div>
+        <div class="region-role">Hauptsitz · Twin GmbH</div>
+        <p class="region-desc">Unser Firmensitz in Deutschland bildet die Brücke zwischen internationalen Produzenten und europäischen sowie weltweiten Abnehmern.</p>
+      </div>
+      <div class="region-card reveal">
+        <span class="region-flag">🇪🇺</span>
+        <div class="region-name">Europa</div>
+        <div class="region-role">Absatzmarkt · Distribution</div>
+        <p class="region-desc">Europa ist einer unserer wichtigsten Absatzmärkte. Wir beliefern Kunden in der Landwirtschaft, im Gartenbau und in der Industrie.</p>
+      </div>
+      <div class="region-card reveal">
+        <span class="region-flag">🌐</span>
+        <div class="region-name">Neue Märkte</div>
+        <div class="region-role">Expansion · Wachstum</div>
+        <p class="region-desc">Twin GmbH ist kontinuierlich auf der Suche nach neuen Handelspartnern und Absatzmärkten. Sprechen Sie uns an – wir freuen uns auf neue Kooperationen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="section-header center reveal">
+      <span class="tag">Unsere Stärken</span>
+      <h2 class="title">Warum Twin <em>GmbH?</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🌱</div>
+        <div class="why-title">100% Naturprodukte</div>
+        <p class="why-sub">Alle unsere Produkte sind natürlichen Ursprungs – nachhaltig gewonnen und sorgfältig ausgewählt.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🤝</div>
+        <div class="why-title">Zuverlässige Partner</div>
+        <p class="why-sub">Langjährige Beziehungen zu Produzenten und Lieferanten weltweit sichern stabile Qualität und Lieferzeiten.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🌐</div>
+        <div class="why-title">Globale Reichweite</div>
+        <p class="why-sub">Mit Partnern in Thailand, Südamerika und weiteren Regionen verfügen wir über ein breites internationales Netzwerk.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📋</div>
+        <div class="why-title">Professionelle Abwicklung</div>
+        <p class="why-sub">Als eingetragene GmbH in Deutschland bieten wir rechtssichere, professionelle und transparente Handelsabwicklung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <span class="tag">Kontakt</span>
+      <h2 class="title" style="color:#fff">Sprechen Sie uns <em style="color:var(--gold-l)">an</em></h2>
+      <p class="sub">Sie interessieren sich für unsere Produkte oder möchten eine Handelspartnerschaft aufbauen? Wir freuen uns auf Ihre Nachricht.</p>
+      <div class="contact-details">
+        <div class="cd-item">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="cd-label">Unternehmen</div>
+            <div class="cd-val">Twin GmbH</div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="cd-label">E-Mail</div>
+            <div class="cd-val">info@twin-gmbh.de</div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg>
+          </div>
+          <div>
+            <div class="cd-label">Handel</div>
+            <div class="cd-val">Import &amp; Export · International</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Vorname</label>
+            <input type="text" id="fname" placeholder="Max">
+          </div>
+          <div class="form-group">
+            <label for="lname">Nachname</label>
+            <input type="text" id="lname" placeholder="Mustermann">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">E-Mail-Adresse</label>
+          <input type="email" id="email" placeholder="max@firma.de">
+        </div>
+        <div class="form-group">
+          <label for="company">Unternehmen</label>
+          <input type="text" id="company" placeholder="Ihr Unternehmen">
+        </div>
+        <div class="form-group">
+          <label for="interest">Interesse</label>
+          <select id="interest">
+            <option value="">Bitte wählen …</option>
+            <option value="kokopit">Kokopit / Cocopeat</option>
+            <option value="import">Importanfrage</option>
+            <option value="export">Exportanfrage</option>
+            <option value="partnership">Handelspartnerschaft</option>
+            <option value="other">Sonstiges</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Ihre Nachricht</label>
+          <textarea id="message" placeholder="Beschreiben Sie Ihr Anliegen …"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Nachricht senden →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Twin GmbH</div>
+  <div class="footer-info">Internationaler Handel mit Naturprodukten · Deutschland</div>
+  <div class="footer-links">
+    <a href="#ueber-uns">Über Uns</a>
+    <a href="#produkte">Produkte</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
+},{threshold:0.1});
+revealEls.forEach(el => observer.observe(el));
+
+// Form
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✓ Nachricht gesendet!';
+  btn.style.background = '#3a8054';
+  btn.style.color = '#fff';
+  setTimeout(()=>{ btn.textContent = 'Nachricht senden →'; btn.style.background = ''; btn.style.color = ''; }, 3000);
+}
+
+// Smooth nav highlight
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.boxShadow = window.scrollY > 20 ? '0 4px 24px rgba(15,35,24,0.1)' : 'none';
+});
+</script>
+</body>
+</html>
